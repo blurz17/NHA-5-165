@@ -2,7 +2,8 @@
 
 [![Live Web Application](https://img.shields.io/badge/Vercel-Live%20App-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://thermoxai.vercel.app/)
 [![API Swagger Docs](https://img.shields.io/badge/Render-API%20Docs-46E3B7?style=for-the-badge&logo=render&logoColor=white)](https://thermox-ai.onrender.com/docs)
-[![AWS SageMaker](https://img.shields.io/badge/AWS-SageMaker%20%26%20S3-FF9900?style=for-the-badge&logo=amazonaws&logoColor=white)](docs/aws_cloud_architecture.md)
+[![AWS Cloud](https://img.shields.io/badge/AWS%20Cloud-S3%20%26%20IAM-232F3E?style=for-the-badge&logo=amazonaws&logoColor=FF9900)](docs/aws_cloud_architecture.md)
+[![Amazon SageMaker](https://img.shields.io/badge/Amazon%20SageMaker-Live%20Endpoint-FF9900?style=for-the-badge&logo=amazonsagemaker&logoColor=white)](docs/aws_cloud_architecture.md)
 [![Google Colab](https://img.shields.io/badge/Google%20Colab-Research%20Notebook-F9AB00?style=for-the-badge&logo=googlecolab&logoColor=white)](https://colab.research.google.com/drive/1trevsvjMaN1i5Mov2enUExiX9mxFGKLk?usp=sharing#scrollTo=eGxbrK_s1uYY)
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.110+-009688?style=for-the-badge&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com)
 [![React](https://img.shields.io/badge/React-18+-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://reactjs.org)
