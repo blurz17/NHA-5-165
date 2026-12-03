@@ -162,3 +162,42 @@ The application initializes on `http://127.0.0.1:7860`, binding locally and offe
 | **Out-of-Bounds User Input** | User inputs physically impossible geometry values. | Input controls constrained to verified 12 shapes; dropdown selections prevent arbitrary inputs. |
 | **Inference Timeout in Optimizer** | Searching across large design spaces. | Vectorized batch inference: all 768 designs pre-computed at application startup and cached in an in-memory DataFrame. |
 | **S3 Access Denied** | Misconfigured IAM permissions. | Minimal least-privilege IAM policy granting `s3:GetObject` and `s3:PutObject` strictly on the project prefix. |
+
+---
+
+## 6. Executive DEPI Roadmap Infographic & Live AWS Production Implementation (v2.1)
+
+### 6.1 Executive 16:9 Project Infographic
+The following executive roadmap slide summarizes the complete **THERMOX AI** architecture, machine learning pipeline, AWS cloud integration, sprint timeline, and verified project deliverables:
+
+![THERMOX AI — DEPI AWS Machine Learning Roadmap Infographic](../../docs/infographic/THERMOX_AI_DEPI_Infographic_2560x1440.png)
+
+* **Presentation Deck (`16:9` `.pptx`):** [`docs/infographic/THERMOX_AI_DEPI_Infographic.pptx`](../../docs/infographic/THERMOX_AI_DEPI_Infographic.pptx)
+
+---
+
+### 6.2 Purpose of AWS Integration in Production (v2.1)
+In the final v2.1 production architecture, **Amazon Web Services (`us-east-1`)** serves as the dedicated cloud MLOps and model-hosting backbone integrated directly with the **FastAPI** gateway (Render) and **React 18 + Three.js 3D Digital Twin** (Vercel):
+
+1. **AWS Budgets (FinOps Governance):** Enforces a proactive `$10.00` monthly cost alert (`My Monthly Cost Budget`) prior to provisioning ML compute.
+2. **AWS IAM (`SageMakerBuildingEnargyRole`):** Provides least-privilege execution permissions (`AmazonSageMakerFullAccess` + `BuildingEnargyS3Access`) and secures FastAPI-to-SageMaker calls using server-side AWS SigV4 credentials so keys are never exposed in client browsers.
+3. **Amazon S3 (`sagemaker-us-east-1-721093132276` & `building-energy-ahmed-2026`):** Acts as the centralized Data Lake and Model Artifact Registry (`data/`, `models/model.tar.gz`, `results/`, `tuning/`).
+4. **Amazon SageMaker Notebook Instance (`ml.t3.medium`):** Provides managed cloud Jupyter/Conda compute (`building-energy-notebook`) to train, validate, and package all 10 models, then shuts down (`Stopped`) post-training to eliminate idle instance charges.
+5. **Amazon SageMaker Inference Endpoint (`InService`):** Unpacks `model.tar.gz` from S3 into memory (`model_fn`) and answers real-time JSON inference requests from `backend/app/service.py` via `boto3.client("sagemaker-runtime").invoke_endpoint(...)` (with automatic local bundle fallback).
+
+---
+
+### 6.3 Verified AWS Console & SageMaker Implementation Screenshots
+
+| Stage | AWS Verification Screenshot |
+| :--- | :--- |
+| **1. AWS Cost Budget (`$10.00` Healthy)** | ![AWS Cost Budget](../../docs/aws_screenshots/01_aws_cost_budget.png) |
+| **2. IAM Role & S3 Access Policies** | ![IAM Policies](../../docs/aws_screenshots/02_iam_role_policies.png) |
+| **3. Amazon S3 Bucket Organization** | ![S3 Structure](../../docs/aws_screenshots/03_s3_bucket_structure.png) |
+| **4. SageMaker Notebook (`InService`)** | ![Notebook InService](../../docs/aws_screenshots/04_sagemaker_notebook_inservice.png) |
+| **5. SageMaker Linux Conda Workspace** | ![Linux Workspace](../../docs/aws_screenshots/05_sagemaker_linux_environment.png) |
+| **6. Packaging Models & EDA Outputs** | ![Packaging Artifacts](../../docs/aws_screenshots/06_sagemaker_artifacts_packaging.png) |
+| **7. `model.tar.gz` Deploy & `boto3` Test** | ![Endpoint Invoke](../../docs/aws_screenshots/07_sagemaker_training_and_invoke.png) |
+| **8. Live SageMaker Endpoint (`InService`)** | ![Endpoint InService](../../docs/aws_screenshots/08_sagemaker_endpoint_inservice.png) |
+| **9. Notebook Stopped Post-Deploy (FinOps)** | ![Notebook Stopped](../../docs/aws_screenshots/09_sagemaker_notebook_stopped.png) |
+
