@@ -1134,11 +1134,11 @@
               <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
             </div>
             <span class="arch-step-num">Layer 03</span>
-            <div class="arch-node-title">FastAPI Service</div>
+            <div class="arch-node-title">FastAPI Gateway</div>
             <div class="arch-node-tags">
               <span class="arch-mini-tag">Pydantic Bounds</span>
-              <span class="arch-mini-tag">CORS + Uvicorn</span>
-              <span class="arch-mini-tag">Render / Heroku</span>
+              <span class="arch-mini-tag">Boto3 AWS SigV4</span>
+              <span class="arch-mini-tag">Render + Fallback</span>
             </div>
             <div class="arch-arrow">→</div>
           </div>
@@ -1158,17 +1158,17 @@
             <div class="arch-arrow">→</div>
           </div>
 
-          <!-- Node 5: AI Model Bundle -->
+          <!-- Node 5: AWS SageMaker & S3 -->
           <div class="arch-node" style="--node-color: #EA580C; --node-bg: rgba(234,88,12,0.09); --node-border: rgba(234,88,12,0.26);">
             <div class="arch-node-icon">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M12 2a4 4 0 0 1 4 4v1a3 3 0 0 1 3 3v2a3 3 0 0 1-3 3v1a4 4 0 0 1-8 0v-1a3 3 0 0 1-3-3v-2a3 3 0 0 1 3-3V6a4 4 0 0 1 4-4z"/><path d="M9 12h6"/><path d="M12 9v6"/></svg>
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
             </div>
             <span class="arch-step-num">Layer 05</span>
-            <div class="arch-node-title">10-Model Bundle</div>
+            <div class="arch-node-title">AWS SageMaker</div>
             <div class="arch-node-tags">
-              <span class="arch-mini-tag">model_bundle.joblib</span>
-              <span class="arch-mini-tag">13.4 MB In-Memory</span>
-              <span class="arch-mini-tag">Heating + Cooling</span>
+              <span class="arch-mini-tag">InService Endpoint</span>
+              <span class="arch-mini-tag">S3 model.tar.gz</span>
+              <span class="arch-mini-tag">10 Trained Models</span>
             </div>
             <div class="arch-arrow">→</div>
           </div>
@@ -1201,9 +1201,9 @@
           <div class="strip-item">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.3"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
             Cloud Strategy:
+            <span class="strip-code" style="color:#EA580C;">AWS SageMaker + S3</span>
+            <span class="strip-code" style="color:#0891B2;">Render FastAPI</span>
             <span class="strip-code" style="color:#059669;">Vercel Edge UI</span>
-            <span class="strip-code" style="color:#0891B2;">Render API + Cron</span>
-            <span class="strip-code" style="color:#6D28D9;">Colab / AWS Track</span>
           </div>
         </div>
       </div>
@@ -1304,6 +1304,9 @@
           <span class="panel-badge">18 Verified Tools</span>
         </div>
         <div class="badge-cloud">
+          <span class="tech-badge"><span class="tech-dot" style="background:#EA580C;"></span>AWS SageMaker</span>
+          <span class="tech-badge"><span class="tech-dot" style="background:#F97316;"></span>Amazon S3 &amp; IAM</span>
+          <span class="tech-badge"><span class="tech-dot" style="background:#D97706;"></span>Boto3 SDK</span>
           <span class="tech-badge"><span class="tech-dot" style="background:#1D4ED8;"></span>Python 3.12</span>
           <span class="tech-badge"><span class="tech-dot" style="background:#059669;"></span>FastAPI</span>
           <span class="tech-badge"><span class="tech-dot" style="background:#0891B2;"></span>React 18</span>
@@ -1311,16 +1314,13 @@
           <span class="tech-badge"><span class="tech-dot" style="background:#0F172A;"></span>Three.js</span>
           <span class="tech-badge"><span class="tech-dot" style="background:#EA580C;"></span>XGBoost 2.0</span>
           <span class="tech-badge"><span class="tech-dot" style="background:#F97316;"></span>scikit-learn</span>
-          <span class="tech-badge"><span class="tech-dot" style="background:#1E3A8A;"></span>Pandas</span>
-          <span class="tech-badge"><span class="tech-dot" style="background:#0284C7;"></span>NumPy</span>
+          <span class="tech-badge"><span class="tech-dot" style="background:#1E3A8A;"></span>Pandas &amp; NumPy</span>
           <span class="tech-badge"><span class="tech-dot" style="background:#7C3AED;"></span>Pydantic v2</span>
           <span class="tech-badge"><span class="tech-dot" style="background:#059669;"></span>Joblib</span>
-          <span class="tech-badge"><span class="tech-dot" style="background:#0891B2;"></span>Matplotlib</span>
-          <span class="tech-badge"><span class="tech-dot" style="background:#06B6D4;"></span>Seaborn</span>
+          <span class="tech-badge"><span class="tech-dot" style="background:#0891B2;"></span>Matplotlib &amp; Seaborn</span>
           <span class="tech-badge"><span class="tech-dot" style="background:#10B981;"></span>Pytest</span>
           <span class="tech-badge"><span class="tech-dot" style="background:#0F172A;"></span>Vercel</span>
-          <span class="tech-badge"><span class="tech-dot" style="background:#059669;"></span>Render</span>
-          <span class="tech-badge"><span class="tech-dot" style="background:#6D28D9;"></span>Heroku</span>
+          <span class="tech-badge"><span class="tech-dot" style="background:#059669;"></span>Render &amp; Heroku</span>
           <span class="tech-badge"><span class="tech-dot" style="background:#EA580C;"></span>GitHub &amp; Colab</span>
         </div>
       </div>
@@ -1380,8 +1380,8 @@
           <div class="tl-step" style="--tl-color: #059669;">
             <div class="tl-circle">W6</div>
             <div class="tl-card">
-              <div class="tl-title">Cloud &amp; Docs</div>
-              <div class="tl-sub">Vercel, Render &amp; QA</div>
+              <div class="tl-title">AWS &amp; Cloud</div>
+              <div class="tl-sub">SageMaker, S3 &amp; Vercel</div>
             </div>
           </div>
         </div>
@@ -1410,9 +1410,9 @@
           </li>
           <li class="future-item">
             <div class="future-icon">
-              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
             </div>
-            <span class="future-text">AWS S3 &amp; SageMaker MLOps Sync</span>
+            <span class="future-text">IoT Smart-Meter Live Telemetry</span>
           </li>
         </ul>
       </div>
@@ -1452,8 +1452,8 @@
             <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
           </div>
           <div class="outcome-meta">
-            <span class="outcome-name">10-Model AI Bundle</span>
-            <span class="outcome-detail">13.4 MB • R² 0.9983</span>
+            <span class="outcome-name">AWS SageMaker Model</span>
+            <span class="outcome-detail">S3 + Live Endpoint</span>
           </div>
         </div>
 
