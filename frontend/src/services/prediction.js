@@ -74,7 +74,12 @@ export async function optimizeParameter(baseFeatures, parameter) {
     return await res.json();
   } catch (err) {
     // Local optimization fallback
-    const vals = parameter === 'Glazing_Area' ? [0.0, 0.1, 0.25, 0.4] : [2, 3, 4, 5];
+    const vals =
+      parameter === 'Glazing_Area'
+        ? [0.0, 0.1, 0.25, 0.4]
+        : parameter === 'Relative_Compactness'
+          ? [0.64, 0.74, 0.82, 0.9, 0.98]
+          : [2, 3, 4, 5];
     const evals = vals.map((v) => {
       const copy = { ...baseFeatures, [parameter]: v };
       const heat = 15.0 + v * 10;

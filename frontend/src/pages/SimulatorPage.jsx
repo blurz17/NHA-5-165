@@ -6,10 +6,10 @@ import ThermalDistribution from '../components/ThermalDistribution';
 import { predictEnergyLoad } from '../services/prediction';
 import { useTheme } from '../context/ThemeContext';
 
-export default function SimulatorPage() {
+export default function SimulatorPage({ features: sharedFeatures, setFeatures: setSharedFeatures }) {
   const { isDark, colors } = useTheme();
 
-  const [features, setFeatures] = useState({
+  const [localFeatures, setLocalFeatures] = useState({
     Relative_Compactness: 0.98,
     Surface_Area: 514.5,
     Wall_Area: 294.0,
@@ -19,6 +19,9 @@ export default function SimulatorPage() {
     Glazing_Area: 0.10,
     Glazing_Area_Distribution: 1,
   });
+
+  const features = sharedFeatures || localFeatures;
+  const setFeatures = setSharedFeatures || setLocalFeatures;
 
   const [algorithm, setAlgorithm] = useState('Random Forest');
   const [prediction, setPrediction] = useState(null);

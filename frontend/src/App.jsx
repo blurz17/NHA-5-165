@@ -10,6 +10,18 @@ function MainApp() {
   const [activeTab, setActiveTab] = useState('simulator');
   const { isDark, colors } = useTheme();
 
+  // Shared architectural features across Simulator & Optimizer tabs
+  const [buildingFeatures, setBuildingFeatures] = useState({
+    Relative_Compactness: 0.82,
+    Surface_Area: 612.5,
+    Wall_Area: 318.5,
+    Roof_Area: 147.0,
+    Overall_Height: 7.0,
+    Orientation: 2,
+    Glazing_Area: 0.25,
+    Glazing_Area_Distribution: 2,
+  });
+
   return (
     <div style={{
       minHeight: '100vh',
@@ -29,8 +41,19 @@ function MainApp() {
         margin: '0 auto',
         padding: '28px 20px'
       }}>
-        {activeTab === 'simulator' && <SimulatorPage />}
-        {activeTab === 'optimizer' && <OptimizerPage />}
+        {activeTab === 'simulator' && (
+          <SimulatorPage
+            features={buildingFeatures}
+            setFeatures={setBuildingFeatures}
+          />
+        )}
+        {activeTab === 'optimizer' && (
+          <OptimizerPage
+            baseFeatures={buildingFeatures}
+            setBaseFeatures={setBuildingFeatures}
+            onOpenSimulator={() => setActiveTab('simulator')}
+          />
+        )}
         {activeTab === 'benchmarks' && <BenchmarksPage />}
         {activeTab === 'docs' && <DocsPage />}
       </main>
