@@ -5,10 +5,19 @@ export default function BuildingForm({ features, setFeatures, algorithm, setAlgo
   const { isDark, colors } = useTheme();
 
   const handleChange = (field, val) => {
-    setFeatures((prev) => ({
-      ...prev,
-      [field]: parseFloat(val) || 0,
-    }));
+    const numVal = Number.isNaN(parseFloat(val)) ? 0 : parseFloat(val);
+    setFeatures((prev) => {
+      const next = { ...prev, [field]: numVal };
+      // Keep Glazing_Area (0%) and Glazing_Area_Distribution (0: None) consistent per UCI ENB2012
+      if (field === 'Glazing_Area') {
+        if (numVal === 0) next.Glazing_Area_Distribution = 0;
+        else if (Number(prev.Glazing_Area_Distribution) === 0) next.Glazing_Area_Distribution = 1;
+      } else if (field === 'Glazing_Area_Distribution') {
+        if (numVal === 0) next.Glazing_Area = 0.0;
+        else if (Number(prev.Glazing_Area) === 0) next.Glazing_Area = 0.10;
+      }
+      return next;
+    });
   };
 
   const presets = [
